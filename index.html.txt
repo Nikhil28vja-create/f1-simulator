@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F1 VR Drive</title>
+
+<style>
+body{
+margin:0;
+overflow:hidden;
+background:black;
+}
+
+#steering{
+position:absolute;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+width:180px;
+height:180px;
+border:8px solid white;
+border-radius:50%;
+touch-action:none;
+}
+
+#cockpit{
+position:absolute;
+bottom:200px;
+width:100%;
+text-align:center;
+color:white;
+font-size:20px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="game"></canvas>
+
+<div id="cockpit">F1 Cockpit View</div>
+<div id="steering"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+
+<script>
+
+let scene = new THREE.Scene()
+let camera = new THREE.PerspectiveCamera(75,window.innerWidth/window.innerHeight,0.1,1000)
+
+let renderer = new THREE.WebGLRenderer({canvas:document.getElementById("game")})
+renderer.setSize(window.innerWidth,window.innerHeight)
+
+let roadGeometry = new THREE.PlaneGeometry(20,200)
+let roadMaterial = new THREE.MeshBasicMaterial({color:0x333333})
+let road = new THREE.Mesh(roadGeometry,roadMaterial)
+
+road.rotation.x = -Math.PI/2
+scene.add(road)
+
+camera.position.y = 2
+camera.position.z = 5
+
+let steering = document.getElementById("steering")
+let angle = 0
+
+steering.addEventListener("touchmove",function(e){
+
+let touch = e.touches[0]
+let rect = steering.getBoundingClientRect()
+
+let cx = rect.left + rect.width/2
+let cy = rect.top + rect.height/2
+
+let dx = touch.clientX - cx
+let dy = touch.clientY - cy
+
+angle = Math.atan2(dy,dx)
+
+steering.style.transform = "translateX(-50%) rotate("+angle+"rad)"
+
+camera.rotation.y = -angle
+
+})
+
+function animate(){
+
+requestAnimationFrame(animate)
+
+road.position.z += 0.5
+
+if(road.position.z > 10){
+road.position.z = 0
+}
+
+renderer.render(scene,camera)
+
+}
+
+animate()
+
+</script>
+
+</body>
+</html>
