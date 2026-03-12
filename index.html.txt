@@ -1,105 +1,92 @@
-
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>F1 VR Drive</title>
-
-<style>
-body{
-margin:0;
-overflow:hidden;
-background:black;
-}
-
-#steering{
-position:absolute;
-bottom:20px;
-left:50%;
-transform:translateX(-50%);
-width:180px;
-height:180px;
-border:8px solid white;
-border-radius:50%;
-touch-action:none;
-}
-
-#cockpit{
-position:absolute;
-bottom:200px;
-width:100%;
-text-align:center;
-color:white;
-font-size:20px;
-}
-</style>
-</head>
-
-<body>
-
-<canvas id="game"></canvas>
-
-<div id="cockpit">F1 Cockpit View</div>
-<div id="steering"></div>
-
-<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
-
-<script>
-
-let scene = new THREE.Scene()
-let camera = new THREE.PerspectiveCamera(75,window.innerWidth/window.innerHeight,0.1,1000)
-
-let renderer = new THREE.WebGLRenderer({canvas:document.getElementById("game")})
-renderer.setSize(window.innerWidth,window.innerHeight)
-
-let roadGeometry = new THREE.PlaneGeometry(20,200)
-let roadMaterial = new THREE.MeshBasicMaterial({color:0x333333})
-let road = new THREE.Mesh(roadGeometry,roadMaterial)
-
-road.rotation.x = -Math.PI/2
-scene.add(road)
-
-camera.position.y = 2
-camera.position.z = 5
-
-let steering = document.getElementById("steering")
-let angle = 0
-
-steering.addEventListener("touchmove",function(e){
-
-let touch = e.touches[0]
-let rect = steering.getBoundingClientRect()
-
-let cx = rect.left + rect.width/2
-let cy = rect.top + rect.height/2
-
-let dx = touch.clientX - cx
-let dy = touch.clientY - cy
-
-angle = Math.atan2(dy,dx)
-
-steering.style.transform = "translateX(-50%) rotate("+angle+"rad)"
-
-camera.rotation.y = -angle
-
-})
-
-function animate(){
-
-requestAnimationFrame(animate)
-
-road.position.z += 0.5
-
-if(road.position.z > 10){
-road.position.z = 0
-}
-
-renderer.render(scene,camera)
-
-}
-
-animate()
-
-</script>
-
-</body>
-</html>
+<p>-</p>
+<p>&lt;!DOCTYPE html&gt;<br />&lt;html&gt;<br />&lt;head&gt;<br />&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;<br />&lt;title&gt;F1 Ultra Web Simulator&lt;/title&gt;</p>
+<p>&lt;style&gt;<br />body{<br />margin:0;<br />overflow:hidden;<br />font-family:Arial;<br />background:black;<br />}</p>
+<p>#game{<br />position:absolute;<br />top:0;<br />left:0;<br />width:100%;<br />height:100%;<br />}</p>
+<p>#hud{<br />position:absolute;<br />bottom:0;<br />width:100%;<br />height:120px;<br />background:rgba(0,0,0,0.7);<br />display:flex;<br />justify-content:space-around;<br />align-items:center;<br />color:white;<br />font-size:18px;<br />}</p>
+<p>#steering{<br />position:absolute;<br />bottom:140px;<br />left:50%;<br />transform:translateX(-50%);<br />width:170px;<br />height:170px;<br />border-radius:50%;<br />background:url("https://i.imgur.com/7QFQK8M.png");<br />background-size:cover;<br />touch-action:none;<br />}</p>
+<p>#vrButton{<br />position:absolute;<br />top:10px;<br />right:10px;<br />background:black;<br />color:white;<br />padding:8px;<br />border-radius:6px;<br />}</p>
+<p>&lt;/style&gt;<br />&lt;/head&gt;</p>
+<p>&lt;body&gt;</p>
+<p>&lt;canvas id="game"&gt;&lt;/canvas&gt;</p>
+<p>&lt;div id="steering"&gt;&lt;/div&gt;</p>
+<p>&lt;button id="vrButton"&gt;VR MODE&lt;/button&gt;</p>
+<p>&lt;div id="hud"&gt;<br />&lt;div id="speed"&gt;Speed: 200&lt;/div&gt;<br />&lt;div id="gear"&gt;Gear: 6&lt;/div&gt;<br />&lt;div id="lap"&gt;Lap: 1&lt;/div&gt;<br />&lt;/div&gt;</p>
+<p>&lt;script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"&gt;&lt;/script&gt;</p>
+<p>&lt;script&gt;</p>
+<p>let scene = new THREE.Scene()<br />scene.background = new THREE.Color(0x87ceeb)</p>
+<p>let camera = new THREE.PerspectiveCamera(<br />75,<br />window.innerWidth/window.innerHeight,<br />0.1,<br />1000<br />)</p>
+<p>let renderer = new THREE.WebGLRenderer({<br />canvas:document.getElementById("game"),<br />antialias:true<br />})</p>
+<p>renderer.setSize(window.innerWidth,window.innerHeight)<br />renderer.shadowMap.enabled = true</p>
+<p>camera.position.set(0,2,5)</p>
+<p>/* LIGHT */</p>
+<p>let light = new THREE.DirectionalLight(0xffffff,1)<br />light.position.set(5,10,5)<br />scene.add(light)</p>
+<p>/* ROAD */</p>
+<p>let roadGeo = new THREE.PlaneGeometry(10,1000)<br />let roadMat = new THREE.MeshPhongMaterial({color:0x333333})<br />let road = new THREE.Mesh(roadGeo,roadMat)</p>
+<p>road.rotation.x = -Math.PI/2<br />road.receiveShadow = true</p>
+<p>scene.add(road)</p>
+<p>/* LINE */</p>
+<p>let lineGeo = new THREE.PlaneGeometry(0.2,1000)<br />let lineMat = new THREE.MeshBasicMaterial({color:0xffffff})</p>
+<p>let line = new THREE.Mesh(lineGeo,lineMat)<br />line.rotation.x = -Math.PI/2<br />line.position.y = 0.01</p>
+<p>scene.add(line)</p>
+<p>/* GRASS */</p>
+<p>let grassGeo = new THREE.PlaneGeometry(200,1000)<br />let grassMat = new THREE.MeshBasicMaterial({color:0x228B22})</p>
+<p>let grass = new THREE.Mesh(grassGeo,grassMat)<br />grass.rotation.x = -Math.PI/2<br />grass.position.y = -0.02</p>
+<p>scene.add(grass)</p>
+<p>/* TREES */</p>
+<p>for(let i=0;i&lt;60;i++){</p>
+<p>let trunkGeo = new THREE.CylinderGeometry(0.2,0.2,2)<br />let trunkMat = new THREE.MeshBasicMaterial({color:0x8B4513})</p>
+<p>let trunk = new THREE.Mesh(trunkGeo,trunkMat)</p>
+<p>let leafGeo = new THREE.SphereGeometry(1)<br />let leafMat = new THREE.MeshBasicMaterial({color:0x006400})</p>
+<p>let leaves = new THREE.Mesh(leafGeo,leafMat)</p>
+<p>trunk.position.set(Math.random()&gt;0.5?8:-8,1,-i*15)<br />leaves.position.set(trunk.position.x,3,trunk.position.z)</p>
+<p>scene.add(trunk)<br />scene.add(leaves)</p>
+<p>}</p>
+<p>/* AI CARS */</p>
+<p>let cars=[]</p>
+<p>for(let i=0;i&lt;8;i++){</p>
+<p>let geo = new THREE.BoxGeometry(1,0.5,2)<br />let mat = new THREE.MeshPhongMaterial({color:0xff0000})</p>
+<p>let car = new THREE.Mesh(geo,mat)</p>
+<p>car.position.z = -30 - i*20<br />car.position.y = 0.3</p>
+<p>scene.add(car)<br />cars.push(car)</p>
+<p>}</p>
+<p>/* SPEED */</p>
+<p>let speed = 1</p>
+<p>function animate(){</p>
+<p>requestAnimationFrame(animate)</p>
+<p>road.position.z += speed<br />line.position.z += speed</p>
+<p>cars.forEach(car=&gt;{</p>
+<p>car.position.z += speed</p>
+<p>if(car.position.z &gt; 10){<br />car.position.z = -200<br />}</p>
+<p>})</p>
+<p>if(road.position.z &gt; 100){<br />road.position.z = 0<br />line.position.z = 0<br />}</p>
+<p>renderer.render(scene,camera)</p>
+<p>}</p>
+<p>animate()</p>
+<p>/* TILT CONTROL */</p>
+<p>window.addEventListener("deviceorientation",function(e){</p>
+<p>let tilt = e.gamma</p>
+<p>camera.rotation.y = -tilt * 0.01</p>
+<p>document.getElementById("steering").style.transform =<br />"translateX(-50%) rotate("+tilt+"deg)"</p>
+<p>})</p>
+<p>/* TOUCH CONTROL */</p>
+<p>let steering = document.getElementById("steering")</p>
+<p>steering.addEventListener("touchmove",function(e){</p>
+<p>let touch = e.touches[0]<br />let rect = steering.getBoundingClientRect()</p>
+<p>let cx = rect.left + rect.width/2<br />let cy = rect.top + rect.height/2</p>
+<p>let dx = touch.clientX - cx<br />let dy = touch.clientY - cy</p>
+<p>let angle = Math.atan2(dy,dx)</p>
+<p>steering.style.transform =<br />"translateX(-50%) rotate("+angle+"rad)"</p>
+<p>camera.rotation.y = -angle</p>
+<p>})</p>
+<p>/* VR MODE */</p>
+<p>let vr=false</p>
+<p>document.getElementById("vrButton").onclick=function(){</p>
+<p>vr=!vr</p>
+<p>if(vr){</p>
+<p>renderer.setScissorTest(true)</p>
+<p>}else{</p>
+<p>renderer.setScissorTest(false)</p>
+<p>}</p>
+<p>}</p>
+<p>&lt;/script&gt;</p>
+<p>&lt;/body&gt;<br />&lt;/html&gt;</p>
